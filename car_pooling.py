@@ -15,3 +15,25 @@ class Solution:
                 return False
 
         return True
+
+
+# TC nlogn
+
+class Solution:
+    def carPooling(self, trips: list[list[int]], capacity: int) -> bool:
+        n = len(trips)
+        trips.sort(key = lambda x : x[1])
+        total = 0
+        heap = [] #[numOfPas,end]
+
+        for i in range(n):
+            while heap and heap[0][0] <= trips[i][1]:
+                total-= heapq.heappop(heap)[1]
+
+            total+=trips[i][0]
+            if total > capacity:
+                return False
+                
+            heapq.heappush(heap,[trips[i][2],trips[i][0]])
+    
+        return True
